@@ -1,14 +1,14 @@
-library(emdbook) # Para a função mvrnorm
+library(emdbook) 
 library(stats4)
 library(ape)
 
 ############################### FUNÇÃO ML PARA BM ##############################
 
-lnlBM <- function(sigma_sq, x1, x2, t, s) {
+lnlBM <- function(sigma_sq, yA, yB, t, s) {
   # Vetor com fenótipo observados
-  traits <- c(x1, x2)
+  traits <- c(yA, yB)
   # Fenótipo ancestral igual à média
-  mu <- mean(c(x1, x2))
+  mu <- mean(c(yA, yB))
   mean_vector <- c(mu, mu)
   # Matriz de covariância
   vcv <- sigma_sq * matrix(c(t, s, 
@@ -26,20 +26,22 @@ lnlBM <- function(sigma_sq, x1, x2, t, s) {
 
 ###################################### MLE ###################################
 
-## árvore 
-text.string<-"((A:0.25,B:0.25):0.75);"
-tree = read.tree(text = text.string)
-plot(tree)
-
 ### valores observados
-t = 1
-s = 0.75
-x1 =  1.5
-x2 = 0.5
+t = 1 # tempo total da árvore
+s = 0.5 # tempo compartilhado entre as espécies
+yA =  1.5 # valor da característica para espécie A
+yB = 0.5 # valor da característica para espécie B
+
+### montando uma árvore filogenética
+text.string = paste0("((A:",t-s,",B:",t-s,"):",s,");")
+tree = read.tree(text = text.string)
+## visualizando árvore filogenética
+plot(tree)
+axisPhylo()
 
 ### achar MLE
 mle(minuslogl = lnlBM, 
-    start = list(sigma_sq = 1, x1 = x1, x2 = x2, t = t, s = s), 
-    fixed = list(x1 = x1, x2 = x2, t = t, s = s),
+    start = list(sigma_sq = 1, yA = yA, yB = yB, t = t, s = s), 
+    fixed = list(yA = yA, yB = yB, t = t, s = s),
     method = "BFGS"
     )
