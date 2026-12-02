@@ -4,8 +4,8 @@
 # Nós hipotetizamos que espécies piscívoras teriam uma maior dificuldade de 
 # capturar presas caso sua cavidade bucal fosse desproporcional, enquanto que 
 # espécies com outros hábitos não sofreriam essa dificuldade. Assim, esperamos
-# que espécies piscívoras tenham uma maior correlação evolutiva entre a largura 
-# e o comprimento da cavidade bucal do que espécies com hábito outros hábitos. 
+# que as espécies piscívoras tenham uma maior correlação evolutiva entre 
+# a largura e o comprimento da boca do que as espécies com outros hábitos. 
 
 ####################### CARREGANDO BIBLIOTECAS E DADOS #########################
 
@@ -88,7 +88,15 @@ par(mfrow=c(1,1))
 # Visualmente, existe uma relação entre a largura e o comprimento bucal?
 # Essa relação parece ser influenciada pelo hábito alimentar?
 
-############################ INFERÊNCIA POR CONTRASTES ########################
+################# CONTRASTES FILOGENÉTICOS INDEPENDENTES ########################
+
+# Os contrastes filogenéticos independentes (PICs) são as diferenças 
+# das características entre pares de linhagens-irmãs padronizadas pelos 
+# respectivos tempos de divergência entre essas linhagens. Esse método assume que 
+# as características evoluíram por movimento browniano. Uma vez calculados, 
+# os PICs permitem testar correlações evolutivas entre características sem inflar 
+# o número de amostras independentes (graus de liberdade) nos modelos.
+# Foi o primeiro método para inferir correlação evolutiva!
 
 ### calculando os contrastes para cada característica
 xpic = pic(xvar, phy)
@@ -175,7 +183,15 @@ r2
 # Baseado no melhor modelo, como é a correlação evolutiva das características?
 # As estimativas do melhor modelo corroboram ou refutam nossa hipótese?
 
-############################# INFERÊNCIA POR PGLS #############################
+############# MÍNIMOS QUADRADOS GENERALIZADOS FILOGENÉTICOS ####################
+
+# Os mínimos quadrados generalizados filogenéticos (PGLS) modelam a covariância 
+# esperada dos resíduos de uma regressão linear a partir da árvore filogenética 
+# (matriz de variância-covariância, VCV), ao invés de assumir resíduos 
+# independentes e identicamente distribuídos. Esse método permite 
+# diferentes modelos evolutivos para calcular a VCV dos erros (e.g. BM ou OU). 
+# É matematicamente equivalente aos PICs sob movimento browniano puro, mas mais 
+# flexível para incorporar parâmetros evolutivos e preditores categóricos.
 
 ### ajustando modelo BM
 fitBM = fitContinuous(
@@ -201,19 +217,20 @@ aic
 ### calculando VCV: 
 ## Se BM for o melhor modelo:
 sigma_sq = fitBM$opt$sigsq
-cor_str = corBrownian(value = sigma_sq, phy = phy, form=~spp)
+vcv_mtx = corBrownian(value = sigma_sq, phy = phy, form=~spp)
 ## Se OU for o melhor modelo:
 alpha = fitOU$opt$alpha
-cor_str = corMartins(value = alpha, phy = phy, form=~spp, fixed = T)
+vcv_mtx = corMartins(value = alpha, phy = phy, form=~spp, fixed = T)
+
 # IPORTANTE:
-#   Note que a estrutura de correlação é calculada com base em diferentes parâmetros
-#   dependendo do modelo que foi escolhido para representar a evolução da característica. 
+#   Note que a VCV é calculada com base em diferentes parâmetros
+#   dependendo do modelo evolutivo selecionado para a característica. 
 
 ### ajustando PGLS simples (sem efeito do modo de alimentação)
 fit.pgls1 = gls(
   buccal.length~gape.width,
   data = data,
-  correlation = cor_str
+  correlation = vcv_mtx
   )
 ### verificando normalidade dos resíduos
 shapiro.test(resid(fit.pgls1))
@@ -226,7 +243,7 @@ sum.fit.pgls1
 fit.pgls2 = gls(
   buccal.length~gape.width:feeding.mode,
   data = data,
-  correlation = cor_str
+  correlation = vcv_mtx
 )
 ### verificando normalidade dos resíduos
 shapiro.test(resid(fit.pgls2))

@@ -168,11 +168,11 @@ aic
 ########## RECONSTRUÇÃO CORHMM - INCORPORAÇÃO DE HETEROGENEIDADE ###############
 
 # No CorHMM (Correlated Hidden Markov Models), a reconstrução pode considerar
-# a existência de estados ocultos que representam fatores desconhecidos que podem
-# ter permitido mudanças na velocidade com que a característica evoluiu. 
+# a existência de estados ocultos que representam fatores desconhecidos que 
+# teriam permitido mudanças na velocidade com que a característica evoluiu. 
 # Assim, o método consegue capturar quando uma característica teria evoluído
-# mais rápido ou mais devagar em certos clados por fatores desconhecidos, 
-# evitando assumir uma única taxa de transição para toda a filogenia.
+# mais rápido ou mais devagar em certos clados, evitando assumir um taxas de
+# transição constantes ao longo de toda a árvore filogenética.
 
 ### tabela de entrada no CorHMM
 corhmm_table = data.frame( rownames(data), get_state(data) )
@@ -219,8 +219,8 @@ aic = setNames(
 aic
 
 # PARA PENSAR: 
-# Qual modelo teve o melhor ajuste aos dados? 
-# Que processo evolutivo esse modelo representa? 
+# Qual tipo de recontrução teve o melhor ajuste aos dados? 
+# Que processo evolutivo essa reconstrução representa? 
 
 ### dividir visualização
 par(mfrow=c(1,2))
@@ -250,7 +250,7 @@ legend(
   cex=1
 )
 axisPhylo()
-title("Apenas estados observados")
+title("Sem estados ocultos")
 ### plotando reconstrução com estados ocultos
 plotTree(
   tree = phy_fix,
@@ -321,8 +321,11 @@ sum_spi = describe.simmap(map_spi, plot = F)
 ### verificando resumo
 sum_spi
 
+# PARA PENSAR: 
+# Os mapeamentos diferem quanto ao número médio de transições? 
+# Os números médios de transição corroboram ou refutam nossa hipótese inicial?
 
-### sorteando um número de uma mapeamento
+### sorteando um número de um mapeamento
 rand_n = round(runif(1, min = 0, max= 100))
 ### verificando número sorteado
 rand_n
@@ -365,8 +368,6 @@ axisPhylo()
 title("Prior 'espinhoso'")
 ### retornar visualização única
 par(mfrow=c(1,1))
-
-
 
 # PARA PENSAR: 
 # Qual o estado do último ancestral comum nas duas reconstruções? 
