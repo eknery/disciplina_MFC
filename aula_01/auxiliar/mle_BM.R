@@ -4,18 +4,18 @@ library(ape)
 
 ############################### FUNÇÃO ML PARA BM ##############################
 
-lnlBM <- function(sigma_sq, yA, yB, t, s) {
+lnlBM = function(sigma_sq, yA, yB, t, s) {
   # Vetor com fenótipo observados
-  traits <- c(yA, yB)
+  traits = c(yA, yB)
   # Fenótipo ancestral igual à média
-  mu <- mean(c(yA, yB))
-  mean_vector <- c(mu, mu)
+  mu = mean(c(yA, yB))
+  mean_vector = c(mu, mu)
   # Matriz de covariância
-  vcv <- sigma_sq * matrix(c(t, s, 
+  vcv = sigma_sq * matrix(c(t, s, 
                              s, t), 
                            nrow = 2, ncol = 2)
   # Calculo da log-verossimilhança
-  lnl <- -dmvnorm(x = traits, 
+  lnl = -dmvnorm(x = traits, 
                   mu = mean_vector, 
                   Sigma = vcv, 
                   log = TRUE
