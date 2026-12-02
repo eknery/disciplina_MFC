@@ -88,5 +88,5 @@ c("Padrão" = cor(Ys,Zs), "Evolutiva" = corevo )
 # simulação 3 cor padrão = ; cor evol = 0
 
 ## NOVOS EXPERIMENTOS:
-# 2) Produza uma simulação com uma correlação evolutiva 10X menor que o valor original.
-# 3) Produza uma simulação sem correlação evolutiva e com tempo 10 X menor que o original.
+# 2) Produza uma simulação com uma correlação evolutiva 10X menor que a original.
+# 3) Produza uma simulação sem correlação evolutiva e com duração 10 X menor.
