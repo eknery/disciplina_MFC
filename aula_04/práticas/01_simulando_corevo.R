@@ -1,8 +1,8 @@
 # Nesta prática vamos simular a evolução correlacionada de duas características
 # hipotéticas, Y e Z, em uma mesma linhagem. Faremos simulações considerando
-# diferentes cenários de taxas evolutivas. Ao final das simulações,
+# diferentes cenários de taxas evolutivas e tempo de divergência. Em cada cenário,
 # vamos quantificar a correlação padrão das características no presente e
-# avaliar sua relação com a correlação evolutiva no passado. 
+# avaliar se existe uma relação com a correlação evolutiva no passado. 
 
 ######################## SIMULANDO EVOLUÇÃO CORRELACIONADA  ####################
 
