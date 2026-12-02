@@ -10,9 +10,9 @@ lnlBM = function(sigma_sq, yA, yB, t, s) {
   # Fenótipo ancestral igual à média
   mu = mean(c(yA, yB))
   mean_vector = c(mu, mu)
-  # Matriz de covariância
+  # Matriz de variância e covariância
   vcv = sigma_sq * matrix(c(t, s, 
-                             s, t), 
+                            s, t), 
                            nrow = 2, ncol = 2)
   # Calculo da log-verossimilhança
   lnl = -dmvnorm(x = traits, 
@@ -41,7 +41,14 @@ axisPhylo()
 
 ### achar MLE
 mle(minuslogl = lnlBM, 
-    start = list(sigma_sq = 1, yA = yA, yB = yB, t = t, s = s), 
-    fixed = list(yA = yA, yB = yB, t = t, s = s),
-    method = "BFGS"
+    start = list(sigma_sq = 1,
+                 yA = yA, 
+                 yB = yB, 
+                 t = t, 
+                 s = s), 
+    fixed = list(yA = yA, 
+                 yB = yB, 
+                 t = t, 
+                 s = s),
+    method = "L-BFGS-B"
     )
