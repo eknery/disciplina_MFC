@@ -310,7 +310,7 @@ aic = setNames(
 aic
 
 # PARA PENSAR:
-# Comparando os modelos PIC, qual possui o melhor ajuste?
+# Comparando os modelos PGLS, qual possui o melhor ajuste?
 # Baseado no melhor modelo, como é a correlação evolutiva das características?
 # As estimativas do melhor modelo corroboram ou refutam nossa hipótese?
 
@@ -409,7 +409,7 @@ aic = setNames(
 aic
 
 # PARA PENSAR:
-# Comparando os modelos PIC, qual possui o melhor ajuste?
+# Comparando os modelos R, qual possui o melhor ajuste?
 # Baseado no melhor modelo, como é a correlação evolutiva das características?
 # As estimativas do melhor modelo corroboram ou refutam nossa hipótese?
 

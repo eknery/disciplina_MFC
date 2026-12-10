@@ -49,7 +49,7 @@ plot(x = ts,
      type = "l", 
      col = "black", 
      xlab = "Tempo (milhões de anos)", 
-     ylab = "Características Y",
+     ylab = "Característica Y",
      main = paste0(
                    "sigma_sq Y: ", sigmaY,
                    "; Cor Evo: ", corevo
@@ -60,7 +60,7 @@ plot(x = ts,
      type = "l", 
      col = "darkgray", 
      xlab = "Tempo (milhões de anos)", 
-     ylab = "Características Z",
+     ylab = "Característica Z",
      main = paste0(
                    "sigma_sq Z: ", sigmaZ,
                    "; Cor Evo: ", corevo
