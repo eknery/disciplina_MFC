@@ -26,21 +26,23 @@ lnlBM = function(sigma_sq, yA, yB, t, s) {
 
 ###################################### MLE ###################################
 
-### valores observados
+### cenátio temporal
 t = 1 # tempo total da árvore
 s = 0.5 # tempo compartilhado entre as espécies
-yA =  1.5 # valor da característica para espécie A
-yB = 0.5 # valor da característica para espécie B
-
+tsp = t-s  # tempo de evolução independente de cada espécie
 ### montando uma árvore filogenética
-text.string = paste0("((A:",t-s,",B:",t-s,"):",s,");")
+text.string = paste0("((A:",tsp,",B:",tsp,"):",s,");")
 tree = read.tree(text = text.string)
 ## visualizando árvore filogenética
 plot(tree)
 axisPhylo()
 
-### achar MLE
-mle(minuslogl = lnlBM, 
+### valores observados
+yA =  1.5 # valor da característica para espécie A
+yB = 0.5 # valor da característica para espécie B
+
+### achar MLE (com limites de busca)
+fit = mle(minuslogl = lnlBM, 
     start = list(sigma_sq = 1,
                  yA = yA, 
                  yB = yB, 
@@ -52,3 +54,6 @@ mle(minuslogl = lnlBM,
                  s = s),
     method = "L-BFGS-B"
     )
+
+### verificar resultado
+summary(fit)
