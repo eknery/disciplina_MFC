@@ -23,7 +23,7 @@ lnlMK = function(q12, q21, yA, yB, tsp) {
 
 ### Cenário temporal
 t = 10 # tempo total da árvore
-s = 2 # tempo compartilhado
+s = 8 # tempo compartilhado
 tsp = t - s # tempo de evolução independente de cada espécie
 ### montando uma árvore filogenética
 text.string = paste0("((A:", tsp, ",B:", tsp, "):", s, ");")
